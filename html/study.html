@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的小天地 - 学习日志</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/interactions.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-layout">
+        <div id="toast-success" class="toast-container">
+            <div class="toast">
+                ✅ 操作成功！(演示效果)
+                <a href="#" class="toast-close">&times;</a>
+            </div>
+        </div>
+
+        <!-- New Log Modal -->
+        <div id="new-log-modal" class="modal-overlay">
+            <div class="modal">
+                <a href="#" class="modal-close">&times;</a>
+                <h3>✏️ 新建日志</h3>
+
+                <div class="styled-form">
+                    <div class="form-group" style="text-align:left;">
+                        <label>标题</label>
+                        <input type="text" placeholder="今天的感悟...">
+                    </div>
+                    <div class="form-row" style="display:flex; gap:10px;">
+                        <div class="form-group" style="text-align:left; flex:1;">
+                            <label>分类</label>
+                            <select style="width:100%; padding:8px; border-radius:5px; border:1px solid #ddd;">
+                                <option>学习</option>
+                                <option>生活</option>
+                                <option>情感</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="text-align:left; flex:1;">
+                            <label>日期</label>
+                            <input type="date" style="width:100%;">
+                        </div>
+                    </div>
+                    <div class="form-group" style="text-align:left;">
+                        <label>内容</label>
+                        <textarea style="width:100%; height:100px; padding:10px; border-radius:10px; border:1px solid #ddd;" placeholder="写下你的想法..."></textarea>
+                    </div>
+                    <div class="form-group" style="text-align:left;">
+                        <label>配图</label>
+                        <label for="new-log-file" style="cursor: pointer; display: block; border: 2px dashed #ccc; padding: 1.5rem; border-radius: 10px; color: #999; text-align: center; transition: all 0.3s;">
+                            <span>📸 点击上传图片</span>
+                            <input id="new-log-file" type="file" accept="image/*" style="margin-top: 10px;">
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <a href="#toast-success" class="btn-confirm">保存</a>
+                    <a href="#" class="btn-cancel">取消</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Log Modal -->
+         <div id="edit-log-modal" class="modal-overlay">
+            <div class="modal">
+                <a href="#" class="modal-close">&times;</a>
+                <h3>✏️ 编辑日志</h3>
+
+                <div class="styled-form">
+                    <div class="form-group" style="text-align:left;">
+                        <label>标题</label>
+                        <input type="text" value="开始构建我的个人主页">
+                    </div>
+                    <div class="form-row" style="display:flex; gap:10px;">
+                         <div class="form-group" style="text-align:left; flex:1;">
+                            <label>分类</label>
+                            <select style="width:100%; padding:8px; border-radius:5px; border:1px solid #ddd;">
+                                <option selected>学习</option>
+                                <option>生活</option>
+                                <option>情感</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="text-align:left; flex:1;">
+                            <label>日期</label>
+                            <input type="date" value="2026-02-04" style="width:100%;">
+                        </div>
+                    </div>
+                     <div class="form-group" style="text-align:left;">
+                        <label>内容</label>
+                        <textarea style="width:100%; height:100px; padding:10px; border-radius:10px; border:1px solid #ddd;">今天开始着手设计和编写我的个人网站...</textarea>
+                    </div>
+                    <div class="form-group" style="text-align:left;">
+                        <label>配图</label>
+                        <label for="edit-log-file" style="cursor: pointer; display: block; border: 2px dashed #ccc; padding: 1.5rem; border-radius: 10px; color: #999; text-align: center; transition: all 0.3s;">
+                            <span>📸 点击更换图片</span>
+                            <input id="edit-log-file" type="file" accept="image/*" style="margin-top: 10px;">
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <a href="#toast-success" class="btn-confirm">更新</a>
+                    <a href="#" class="btn-cancel">取消</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div id="delete-confirm-modal" class="modal-overlay">
+            <div class="modal">
+                <a href="#" class="modal-close">&times;</a>
+                <h3>⚠️ 确认删除</h3>
+                <p>确定要删除这条珍贵的记录吗？删除后无法恢复哦。</p>
+                <div class="modal-actions">
+                    <a href="#toast-success" class="btn-confirm">确认删除</a>
+                    <a href="#" class="btn-cancel">取消</a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar">
+            <div class="profile-mini">
+                <div class="avatar-circle" style="background: none; padding: 0;">
+                    <img src="../img/avatar.png" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                </div>
+                <h3>文菲</h3>
+            </div>
+            <ul class="nav-links">
+                <li><a href="home.html">🏠 首页</a></li>
+                <li><a href="hobbies.html">🎨 兴趣爱好</a></li>
+                <li><a href="study.html" class="active">📚 学习日志</a></li>
+                <li><a href="message.html">📫 留言树屋</a></li>
+            </ul>
+        </nav>
+
+        <main class="content-area study-content">
+            <header class="section-header">
+                <h1>学习零碎记录</h1>
+                <p>记录成长的每一个脚印。</p>
+            </header>
+
+            <div class="admin-panel">
+                <a href="#new-log-modal" class="primary-btn" style="text-decoration:none;">+ 新建日志</a>
+            </div>
+
+            <div class="log-list">
+                <!-- Log Entry 1 -->
+                <article class="log-entry">
+                    <div class="log-date">
+                        <span class="day">04</span>
+                        <span class="month">2月</span>
+                        <span class="year">2026</span>
+                    </div>
+                    <div class="log-content">
+                        <h2>开始构建我的个人主页</h2>
+                        <p>今天开始着手设计和编写我的个人网站。虽然不使用JavaScript有些挑战，但纯CSS的魅力也很大。学习了Flexbox和Grid布局，感觉很有成就感。</p>
+                       
+                        <div class="log-actions">
+                            <a href="#edit-log-modal" class="icon-btn" title="编辑" style="text-decoration:none;">✏️ 编辑</a>
+                            <a href="#delete-confirm-modal" class="icon-btn danger" title="删除" style="text-decoration:none;">🗑️ 删除</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Log Entry 2 -->
+                <article class="log-entry">
+                    <div class="log-date">
+                        <span class="day">20</span>
+                        <span class="month">1月</span>
+                        <span class="year">2026</span>
+                    </div>
+                    <div class="log-content">
+                        <h2>期末复习周的某种感悟</h2>
+                        <p>图书馆闭馆的铃声总是那么准时。走出大楼，看到满天的星星，突然觉得所有的努力都是值得的。智能经济这门课真的挺难的，但也很有趣。</p>
+                        <div class="log-actions">
+                            <a href="#edit-log-modal" class="icon-btn" title="编辑" style="text-decoration:none;">✏️ 编辑</a>
+                            <a href="#delete-confirm-modal" class="icon-btn danger" title="删除" style="text-decoration:none;">🗑️ 删除</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </main>
+    </div>
+        <!-- Bottom Navigation (Mobile) -->
+        <nav class="bottom-nav">
+            <a href="home.html">
+                <span class="icon">🏠</span>
+                <span>首页</span>
+            </a>
+            <a href="hobbies.html" class="active">
+                <span class="icon">🎨</span>
+                <span>兴趣</span>
+            </a>
+            <a href="study.html">
+                <span class="icon">📚</span>
+                <span>学习</span>
+            </a>
+            <a href="message.html">
+                <span class="icon">📫</span>
+                <span>留言</span>
+            </a>
+        </nav>
+
+</body>
+</html>
