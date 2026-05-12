@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的小天地 - 兴趣爱好</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/interactions.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-layout">
+        <!-- Toast Notification Placeholder -->
+        <div id="toast-success" class="toast-container">
+            <div class="toast">
+                ✅ 操作成功！(演示效果)
+                <a href="#" class="toast-close">&times;</a>
+            </div>
+        </div>
+
+        <!-- Shared Modals -->
+        <!-- Delete Confirmation -->
+        <div id="delete-confirm-modal" class="modal-overlay">
+            <div class="modal">
+                <a href="#" class="modal-close">&times;</a>
+                <h3>⚠️ 确认删除</h3>
+                <p>确定要删除这个收藏吗？</p>
+                <div class="modal-actions">
+                    <a href="#toast-success" class="btn-confirm">确认删除</a>
+                    <a href="#" class="btn-cancel">取消</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Movie Modal -->
+        <div id="edit-modal-movie" class="modal-overlay">
+            <div class="modal">
+                <a href="#" class="modal-close">&times;</a>
+                <h3>✏️ 编辑电影</h3>
+                <form class="styled-form">
+                    <div class="form-group" style="text-align:left;">
+                        <label>电影名称</label>
+                        <input type="text" value="电影名称">
+                    </div>
+                </form>
+                <div class="modal-actions">
+                    <a href="#toast-success" class="btn-confirm">保存</a>
+                    <a href="#" class="btn-cancel">取消</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Book Modal -->
+        <div id="edit-modal-book" class="modal-overlay">
+            <div class="modal">
+                <a href="#" class="modal-close">&times;</a>
+                <h3>✏️ 编辑书籍</h3>
+                <form class="styled-form">
+                    <div class="form-group" style="text-align:left;">
+                        <label>书籍名称</label>
+                        <input type="text" value="书籍名称">
+                    </div>
+                </form>
+                <div class="modal-actions">
+                    <a href="#toast-success" class="btn-confirm">保存</a>
+                    <a href="#" class="btn-cancel">取消</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Modal (Existing) -->
+        <div id="upload-modal" class="modal-overlay">
+            <div class="modal">
+                <a href="#" class="modal-close">&times;</a>
+                <h3>📤 上传图片</h3>
+                <form class="styled-form">
+                    <div class="form-group">
+                        <label for="file-upload" style="cursor: pointer; display: block; border: 2px dashed #ccc; padding: 2rem; border-radius: 10px; color: #999;">
+                            点击选择本地文件
+                            <input id="file-upload" type="file" accept="image/*" style="margin-top: 1rem;">
+                        </label>
+                    </div>
+                </form>
+                <div class="modal-actions">
+                    <a href="#toast-success" class="btn-confirm">确认上传</a>
+                    <a href="#" class="btn-cancel">取消</a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar">
+            <div class="profile-mini">
+                <div class="avatar-circle" style="background: none; padding: 0;">
+                    <img src="../img/avatar.png" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                </div>
+                <h3>文菲</h3>
+            </div>
+            <ul class="nav-links">
+                <li><a href="home.html">🏠 首页</a></li>
+                <li><a href="hobbies.html" class="active">🎨 兴趣爱好</a></li>
+                <li><a href="study.html">📚 学习日志</a></li>
+                <li><a href="message.html">📫 留言树屋</a></li>
+            </ul>
+        </nav>
+
+        <main class="content-area hobbies-content">
+            <header class="section-header">
+                <h1>我的秘密乐园</h1>
+                <p>寻找下方可点击的图标，进入不同的角落，记录着关于我的心跳。</p>
+            </header>
+
+            <!-- Hobby Navigation Tabs (Anchor based) -->
+            <div class="hobby-nav">
+                <a href="#movies" class="hobby-icon">🎬 电影</a>
+                <a href="#reading" class="hobby-icon">📖 阅读</a>
+                <a href="#photography" class="hobby-icon">📸 摄影</a>
+                <a href="#sports" class="hobby-icon">🏸 运动</a>
+                <a href="#moments" class="hobby-icon">💖 心动</a>
+            </div>
+
+            <!-- Sections -->
+            <section id="movies" class="hobby-section">
+                <h2>🎬 电影时光</h2>
+                <div class="cards-grid">
+                    <!-- Movie 1 -->
+                    <div class="card">
+                        <div class="card-img-placeholder" style="background-image: url('../img/movie_monster.png');"></div>
+                        <div class="card-info">
+                            <h3>怪物</h3>
+                            <details>
+                                <summary>展开详情</summary>
+                                <p>导演: 是枝裕和</p>
+                                <p>一段关于误解与真相的故事。</p>
+                                    <a href="#edit-modal-movie" class="icon-btn" title="编辑" style="text-decoration:none;">✏️</a>
+                                    <a href="#upload-modal" class="icon-btn" title="上传" style="text-decoration:none;">📤</a>
+                                    <a href="#delete-confirm-modal" class="icon-btn danger" title="删除" style="text-decoration:none;">🗑️</a>
+                            </details>
+                        </div>
+                    </div>
+                    <!-- Movie 2 -->
+                    <div class="card">
+                        <!-- Industrial Piano -> Steel/Factory/Music vibe -->
+                        <div class="card-img-placeholder" style="background-image: url('../img/movie_piano.jpg');"></div>
+                        <div class="card-info">
+                            <h3>钢的琴</h3>
+                            <details>
+                                <summary>展开详情</summary>
+                                <p>导演: 张猛</p>
+                                <p>而在那个被遗忘的工业角落，父爱如钢。</p>
+                                    <a href="#edit-modal-movie" class="icon-btn" title="编辑" style="text-decoration:none;">✏️</a>
+                                    <a href="#upload-modal" class="icon-btn" title="上传" style="text-decoration:none;">📤</a>
+                                    <a href="#delete-confirm-modal" class="icon-btn danger" title="删除" style="text-decoration:none;">🗑️</a>
+                            </details>
+                        </div>
+                    </div>
+                    <!-- Movie 3 -->
+                    <div class="card">
+                        <!-- Maurice -> Vintage Academic/UK University -->
+                        <div class="card-img-placeholder" style="background-image: url('../img/movie_maurice.jpg');"></div>
+                        <div class="card-info">
+                            <h3>莫里斯</h3>
+                            <details>
+                                <summary>展开详情</summary>
+                                <p>导演: 詹姆斯·伊沃里</p>
+                                <p>在压抑的年代寻找真爱。</p>
+                                    <a href="#edit-modal-movie" class="icon-btn" title="编辑" style="text-decoration:none;">✏️</a>
+                                    <a href="#upload-modal" class="icon-btn" title="上传" style="text-decoration:none;">📤</a>
+                                    <a href="#delete-confirm-modal" class="icon-btn danger" title="删除" style="text-decoration:none;">🗑️</a>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reading" class="hobby-section">
+                <h2>📖 书香角落</h2>
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-img-placeholder" style="background-image: url('../img/book_kite.png');"></div>
+                        <div class="card-info">
+                            <h3>追风筝的人</h3>
+                            <details>
+                                <summary>展开详情</summary>
+                                <p>为你，千千万万遍。</p>
+                                <div class="actions">
+                                    <a href="#edit-modal-book" class="icon-btn" title="编辑" style="text-decoration:none;">✏️</a>
+                                    <a href="#upload-modal" class="icon-btn" title="上传" style="text-decoration:none;">📤</a>
+                                    <a href="#delete-confirm-modal" class="icon-btn danger" title="删除" style="text-decoration:none;">🗑️</a>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <!-- The Message -> Vintage Typewriter/Spy -->
+                        <div class="card-img-placeholder" style="background-image: url('../img/book_message.png');"></div>
+                        <div class="card-info">
+                            <h3>风声</h3>
+                            <details>
+                                <summary>展开详情</summary>
+                                <p>麦家经典谍战小说。</p>
+                                <div class="actions">
+                                    <a href="#edit-modal-book" class="icon-btn" title="编辑" style="text-decoration:none;">✏️</a>
+                                    <a href="#upload-modal" class="icon-btn" title="上传" style="text-decoration:none;">📤</a>
+                                    <a href="#delete-confirm-modal" class="icon-btn danger" title="删除" style="text-decoration:none;">🗑️</a>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <!-- Ming Dynasty -> Generated Art (Corrected) -->
+                        <div class="card-img-placeholder" style="background-image: url('../img/book_ming_corrected.png');"></div>
+                        <div class="card-info">
+                            <h3>明朝那些事儿</h3>
+                            <details>
+                                <summary>展开详情</summary>
+                                <p>当年明月作品。</p>
+                                <div class="actions">
+                                    <a href="#edit-modal-book" class="icon-btn" title="编辑" style="text-decoration:none;">✏️</a>
+                                    <a href="#upload-modal" class="icon-btn" title="上传" style="text-decoration:none;">📤</a>
+                                    <a href="#delete-confirm-modal" class="icon-btn danger" title="删除" style="text-decoration:none;">🗑️</a>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="photography" class="hobby-section">
+                <h2>📸 摄影作品</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item" style="background-image: url('../img/photo_cam1.jpg'); background-size: cover;">
+                        <div class="gallery-overlay">
+                            <a href="#toast-success" class="icon-btn danger" title="删除" style="text-decoration:none;">🗑️</a>
+                        </div>
+                    </div>
+                    <div class="gallery-item" style="background-image: url('../img/photo_cam2.jpg'); background-size: cover;">
+                        <div class="gallery-overlay">
+                            <a href="#toast-success" class="icon-btn danger" title="删除" style="text-decoration:none;">🗑️</a>
+                        </div>
+                    </div>
+                    <a href="#upload-modal" class="upload-area" style="text-decoration:none;">
+                        <span>+ 上传图片</span>
+                    </a>
+                </div>
+            </section>
+
+            <section id="sports" class="hobby-section">
+                <h2>🏸 运动生活</h2>
+                <div class="tag-cloud">
+                    <span class="tag">🏃 慢跑</span>
+                    <span class="tag">🏊 游泳</span>
+                    <span class="tag">🏸 羽毛球</span>
+                </div>
+                <a href="#upload-modal" class="upload-area small" style="text-decoration:none;">
+                    <span>+ 上传运动记录</span>
+                </a>
+            </section>
+
+            <section id="moments" class="hobby-section">
+                <h2>💖 心动时刻</h2>
+                <div class="cards-grid">
+                     <div class="card">
+                        <div class="card-img-placeholder" style="background-image: url('../img/moment_sunset.png');"></div>
+                        <div class="card-info">
+                            <h3>那天的晚霞</h3>
+                            <details open>
+                                <summary>展开详情</summary>
+                                <p>2024.05.20 操场</p>
+                                <p>晚风很温柔，像你的名字。</p>
+                                <div class="actions">
+                                    <a href="#edit-modal-movie" class="icon-btn" title="编辑" style="text-decoration:none;">✏️</a>
+                                    <a href="#upload-modal" class="icon-btn" title="上传" style="text-decoration:none;">📤</a>
+                                    <a href="#delete-confirm-modal" class="icon-btn danger" title="删除" style="text-decoration:none;">🗑️</a>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    </div>
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav">
+        <a href="home.html">
+            <span class="icon">🏠</span>
+            <span>首页</span>
+        </a>
+        <a href="hobbies.html" class="active">
+            <span class="icon">🎨</span>
+            <span>兴趣</span>
+        </a>
+        <a href="study.html">
+            <span class="icon">📚</span>
+            <span>学习</span>
+        </a>
+        <a href="message.html">
+            <span class="icon">📫</span>
+            <span>留言</span>
+        </a>
+    </nav>
+</body>
+</html>
